@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LazyFill</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Main Page View -->
+  <div id="mainView" class="view">
+    <header>
+      <h1>😴 LazyFill</h1>
+      <p>Fill forms instantly</p>
+    </header>
+
+    <main>
+      <div class="profile-selector">
+        <label for="profileSelect">Profile:</label>
+        <select id="profileSelect"></select>
+        <button id="manageProfilesBtn" class="icon-btn" title="Manage Profiles">⚙️</button>
+      </div>
+
+      <div class="quick-edit">
+        <h3>Quick Edit</h3>
+        <div class="field-row">
+          <label>Email:</label>
+          <input type="text" id="quickEmail" />
+          <button class="edit-btn">✎</button>
+        </div>
+        <div class="field-row">
+          <label>Phone:</label>
+          <input type="text" id="quickPhone" />
+          <button class="edit-btn">✎</button>
+        </div>
+        <div class="field-row">
+          <label>Name:</label>
+          <input type="text" id="quickName" />
+          <button class="edit-btn">✎</button>
+        </div>
+        <p class="hint">(other fields auto-gen)</p>
+      </div>
+
+      <button id="fillPageBtn" class="primary-btn">⚡ Fill This Page</button>
+
+      <div class="options">
+        <label class="checkbox-label">
+          <input type="checkbox" id="skipPasswordsCheck" />
+          <span>Skip password fields</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="onlyEmptyCheck" />
+          <span>Only fill empty fields</span>
+        </label>
+      </div>
+    </main>
+
+    <footer>
+      <small>v0.1 · sync across devices</small>
+    </footer>
+  </div>
+
+  <!-- Profiles Management View -->
+  <div id="profilesView" class="view" style="display: none;">
+    <header>
+      <button id="backBtn" class="back-btn">← Back</button>
+      <h1>LazyFill — Profiles</h1>
+    </header>
+
+    <main class="profiles-main">
+      <div class="profiles-container">
+        <div class="profiles-list">
+          <h3>Profiles</h3>
+          <div id="profilesList"></div>
+          <button id="newProfileBtn" class="new-profile-btn">+ New</button>
+        </div>
+
+        <div class="profile-editor">
+          <div id="profileEditor">
+            <p class="no-selection">← Select a profile to edit</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
